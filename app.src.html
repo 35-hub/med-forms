@@ -305,7 +305,10 @@ function buildPrompt(){
   L.push('', 'נתוני השאלון (שדה ריק = לא נמסר):');
   L.push('סיבת הסקירה: '+(val('reason')||'סקירת תרופות שגרתית'));
   if(val('rdate')) L.push('תאריך הסקירה: '+val('rdate'));
-  SECTIONS.forEach(s=>L.push(s.label+': '+(sectionText(s)||'לא נמסר')));
+  const ans = SECTIONS.filter(s=>sectionText(s)), miss = SECTIONS.filter(s=>!sectionText(s));
+  L.push('סעיפים שנענו: '+ans.length+' מתוך '+SECTIONS.length);
+  ans.forEach(s=>L.push(s.label+': '+sectionText(s)));
+  if(miss.length) L.push('לא נמסר: '+miss.map(s=>s.label).join(', '));
   L.push('מדדים: '+(vitalsText()||'לא נמסרו'));
   L.push('הערות: '+(val('notes')||'אין'));
   L.push('', 'תמונות: ייתכן שצורפו תמונות נוספות ישירות בצ\'אט, אחרי הטקסט הזה. יש לנתח את כולן. אם לא צורפה רשימת תרופות – לבקש אותה לפני הניתוח.', 'תמונות שצורפו בדף:');

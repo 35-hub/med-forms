@@ -36,7 +36,7 @@ const shots = process.argv[2] || path.join(__dirname, 'out');
   await page.check('#consent'); await page.click('#shareBtn'); await page.waitForFunction(() => window.__shared);
   const sh = await page.evaluate(() => window.__shared);
   ok(sh && sh.files.join() === 'request.txt,meds_1.jpg,labs_1.jpg', 'share payload files: ' + (sh && sh.files));
-  ok(sh && sh.text.includes('שינה: יקיצות בלילה') && sh.text.includes('כאבים: לא נמסר') && sh.text.includes('פענוח רשימת התרופות'), 'share text has answers + protocol');
+  ok(sh && sh.text.includes('שינה: יקיצות בלילה') && /לא נמסר: .*כאבים/.test(sh.text) && sh.text.includes('פענוח רשימת התרופות'), 'share text has answers + protocol');
   ok((await page.evaluate(() => navigator.clipboard.readText())) === sh.text, 'prompt copied to clipboard');
   await page.click('#draftBtn'); const draft = await page.inputValue('#report'); fs.writeFileSync(shots + '/draft.txt', draft);
   ok(draft.startsWith('סקירת תרופות שגרתית') && draft.includes('עצירות – עצירות'), 'local draft built');
