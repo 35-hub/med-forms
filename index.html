@@ -329,7 +329,7 @@ $('#shareBtn').addEventListener('click',async()=>{
   const text = buildPrompt(), files = photoFiles();
   const copied = await copyText(text);
   const data = {title:'סקירת טיפול תרופתי', text};
-  if(files.length) data.files = files;
+  data.files = [new File([text], 'request.txt', {type:'text/plain'}), ...files];
   if(!navigator.share || (navigator.canShare && !navigator.canShare(data))){
     msg('shareMsg', 'הדפדפן אינו תומך בשיתוף קבצים. '+(copied?'הטקסט הועתק ללוח – יש להדביק ב-Claude ולצרף תמונות ידנית.':''));
     return;
